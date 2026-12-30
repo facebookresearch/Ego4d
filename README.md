@@ -63,7 +63,7 @@ to install the `ego4d` python module.
 
 >[!TIP]
 >Please ensure you have a conda or pyenv environment created & activated. If you're unsure
->on how to do so, you can follow [Option 2: Step 1](step-1-create-or-use-an-environment).
+>on how to do so, you can follow [Option 2: Step 1](#step-1-create-or-use-an-environment).
 
 ```
 pip install ego4d --upgrade
@@ -90,16 +90,19 @@ have installed *at least* Python 3.10.
 #### Step 2: 
 
 ```
-pip install .  # run from the root of Ego4d
+python3 -m pip install .  # run from the root of Ego4d
 ```
 
 Now you should be able to import ego4d:
 
 ```
-python3 -c 'import ego4d; print(ego4d)'
+python3 -I -c 'import ego4d; print(ego4d)'
 ```
 
-You can check that the ego4d module links to the correct file on your file system from the output of the above command.
+`-I` (isolated mode) leaves the current directory off Python's import path.
+Without it, running from the root of the repository imports the local `ego4d/`
+folder, even if the installation failed. The output should point into your
+environment's `site-packages`, not into this repository.
 
 ## Structure of the Repository
 The repository contains multiple directories covering a specific theme. Each
